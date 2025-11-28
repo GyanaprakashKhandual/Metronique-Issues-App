@@ -20,7 +20,248 @@
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+font-family: "Inter", sans-serif;
+}
+
+/* ========================================
+   Global Color Palette
+   Production-ready CSS Custom Properties
+   ======================================== */
+
+:root {
+  /* ============ Background Colors ============ */
+  --bg-primary: #FFFFFF;
+  /* Milk white - Main background */
+  --bg-secondary: #F8F9FA;
+  /* Light gray - Secondary sections */
+  --bg-tertiary: #F1F3F5;
+  /* Lighter gray - Cards, panels */
+  --bg-fourth: #E9ECEF;
+  /* Medium gray - Hover states */
+  --bg-fifth: #DEE2E6;
+  /* Darker gray - Borders, dividers */
+
+  /* ============ Text Colors ============ */
+  --text-primary: #000000;
+  /* Black - Main text */
+  --text-secondary: #495057;
+  /* Dark gray - Secondary text */
+  --text-tertiary: #6C757D;
+  /* Medium gray - Muted text */
+  --text-fourth: #ADB5BD;
+  /* Light gray - Placeholder text */
+  --text-fifth: #CED4DA;
+  /* Lighter gray - Disabled text */
+
+  /* ============ Accent Colors ============ */
+  --accent-primary: #1E3A8A;
+  /* Navy blue - Primary actions */
+  --accent-secondary: #10B981;
+  /* Green - Success, confirmations */
+  --accent-tertiary: #3B82F6;
+  /* Bright blue - Links, info */
+  --accent-fourth: #8B5CF6;
+  /* Purple - Special features */
+  --accent-fifth: #F59E0B;
+  /* Amber - Warnings, highlights */
+
+  /* ============ Interactive States ============ */
+  --hover-primary: #1E40AF;
+  /* Navy blue hover */
+  --hover-secondary: #059669;
+  /* Green hover */
+  --hover-tertiary: #2563EB;
+  /* Blue hover */
+
+  --active-primary: #1E3A8A;
+  /* Navy blue active/pressed */
+  --active-secondary: #047857;
+  /* Green active/pressed */
+
+  /* ============ Semantic Colors ============ */
+  --success: #10B981;
+  /* Success messages */
+  --success-bg: #D1FAE5;
+  /* Success background */
+  --success-border: #6EE7B7;
+  /* Success border */
+
+  --error: #EF4444;
+  /* Error messages */
+  --error-bg: #FEE2E2;
+  /* Error background */
+  --error-border: #FCA5A5;
+  /* Error border */
+
+  --warning: #F59E0B;
+  /* Warning messages */
+  --warning-bg: #FEF3C7;
+  /* Warning background */
+  --warning-border: #FCD34D;
+  /* Warning border */
+
+  --info: #3B82F6;
+  /* Info messages */
+  --info-bg: #DBEAFE;
+  /* Info background */
+  --info-border: #93C5FD;
+  /* Info border */
+
+  /* ============ Border & Divider Colors ============ */
+  --border-primary: #E5E7EB;
+  /* Main borders */
+  --border-secondary: #D1D5DB;
+  /* Subtle borders */
+  --border-focus: #3B82F6;
+  /* Focus state borders */
+
+  /* ============ Shadow Colors (with opacity) ============ */
+  --shadow-sm: rgba(0, 0, 0, 0.05);
+  --shadow-md: rgba(0, 0, 0, 0.1);
+  --shadow-lg: rgba(0, 0, 0, 0.15);
+  --shadow-xl: rgba(0, 0, 0, 0.2);
+}
+
+/* ============ Dark Mode Support (Optional) ============ */
+@media (prefers-color-scheme: dark) {
+  :root {
+    /* Background Colors - Dark Mode */
+    --bg-primary: #111827;
+    --bg-secondary: #1F2937;
+    --bg-tertiary: #374151;
+    --bg-fourth: #4B5563;
+    --bg-fifth: #6B7280;
+
+    /* Text Colors - Dark Mode */
+    --text-primary: #F9FAFB;
+    --text-secondary: #E5E7EB;
+    --text-tertiary: #D1D5DB;
+    --text-fourth: #9CA3AF;
+    --text-fifth: #6B7280;
+
+    /* Border Colors - Dark Mode */
+    --border-primary: #374151;
+    --border-secondary: #4B5563;
+
+    /* Shadow Colors - Dark Mode */
+    --shadow-sm: rgba(0, 0, 0, 0.2);
+    --shadow-md: rgba(0, 0, 0, 0.3);
+    --shadow-lg: rgba(0, 0, 0, 0.4);
+    --shadow-xl: rgba(0, 0, 0, 0.5);
+  }
+}
+
+/* ============ Utility Classes ============ */
+
+/* Background Classes */
+.bg-primary {
+  background-color: var(--bg-primary);
+}
+
+.bg-secondary {
+  background-color: var(--bg-secondary);
+}
+
+.bg-tertiary {
+  background-color: var(--bg-tertiary);
+}
+
+.bg-fourth {
+  background-color: var(--bg-fourth);
+}
+
+.bg-fifth {
+  background-color: var(--bg-fifth);
+}
+
+/* Text Classes */
+.text-primary {
+  color: var(--text-primary);
+}
+
+.text-secondary {
+  color: var(--text-secondary);
+}
+
+.text-tertiary {
+  color: var(--text-tertiary);
+}
+
+.text-fourth {
+  color: var(--text-fourth);
+}
+
+.text-fifth {
+  color: var(--text-fifth);
+}
+
+/* Accent Classes */
+.accent-primary {
+  color: var(--accent-primary);
+}
+
+.accent-secondary {
+  color: var(--accent-secondary);
+}
+
+.accent-tertiary {
+  color: var(--accent-tertiary);
+}
+
+.bg-accent-primary {
+  background-color: var(--accent-primary);
+}
+
+.bg-accent-secondary {
+  background-color: var(--accent-secondary);
+}
+
+.bg-accent-tertiary {
+  background-color: var(--accent-tertiary);
+}
+
+/* Border Classes */
+.border-primary {
+  border-color: var(--border-primary);
+}
+
+.border-secondary {
+  border-color: var(--border-secondary);
+}
+
+.border-focus {
+  border-color: var(--border-focus);
+}
+
+/* Semantic Classes */
+.text-success {
+  color: var(--success);
+}
+
+.text-error {
+  color: var(--error);
+}
+
+.text-warning {
+  color: var(--warning);
+}
+
+.text-info {
+  color: var(--info);
+}
+
+.bg-success {
+  background-color: var(--success-bg);
+}
+
+.bg-error {
+  background-color: var(--error-bg);
+}
+
+.bg-warning {
+  background-color: var(--warning-bg);
+}
+
+.bg-info {
+  background-color: var(--info-bg);
 }
