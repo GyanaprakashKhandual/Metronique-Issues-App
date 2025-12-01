@@ -1,5 +1,7 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import { AlertContainer } from "./components/utils/Alert.util";
+import { AlertProvider } from "./scripts/Alert.context";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -22,7 +24,10 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
-        {children}
+        <AlertProvider>
+          {children}
+          <AlertContainer />
+        </AlertProvider>
       </body>
     </html>
   );
